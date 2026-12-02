@@ -14,6 +14,8 @@ terraform {
 provider "aws" {
     region = var.region
 
+    # Automatically tag AWS resources
+    # to calculate cost
     default_tags {
         tags = {
             Project = "terraform-ecs-fargate-book"

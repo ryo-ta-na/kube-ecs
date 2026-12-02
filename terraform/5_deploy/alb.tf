@@ -1,4 +1,39 @@
-# file alb.tf
+# file: alb.tf
+
+# ALB SG
+resource "aws_security_group" "alb" {
+    name = "${var.project}-alb"
+    description = "Allow HTTP from the Internet"
+    vpc_id = aws_vpc.main.id
+
+    tags = {
+        Name = "${var.project}-alb"
+    }
+}
+
+# Ingress Rule for ALB SG
+resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+    security_group_id = aws_security_group.alb.id
+    cidr_ipv4 = "0.0.0.0/0"
+    from_port = 80
+    to_port = 80
+    ip_protocol = "tcp"
+}
+
+# Egress Rule for ALB SG
+resource "aws_vpc_security_group_egress_rule" "alb_all" {
+    security_group_id = aws_security_group.alb.id
+    cidr_ipv4 = "0.0.0.0/0"
+    ip_protocol = "-1"
+}
+
+# ALB
+resource "aws_lb" "main" {
+    name = "${var.project}-alb"
+    load_balancer_type = "application"
+    security_groups = [aws_security_group.alb.id]
+    subnets = aws_subnet.public[*].id
+}
 
 # Target Group (Blue)
 resource "aws_lb_target_group" "blue" {
@@ -60,7 +95,7 @@ resource "aws_lb_listener" "production" {
 }
 
 # Listener rule on ALB (blue)
-resource "aws_listener_rule" "production" {
+resource "aws_lb_listener_rule" "production" {
     listener_arn = aws_lb_listener.production.arn
     priority = 100
 
@@ -99,7 +134,7 @@ resource "aws_lb_listener" "test" {
 }
 
 # Listener rule on ALB (green)
-resource "aws_listener_rule" "test" {
+resource "aws_lb_listener_rule" "test" {
     listener_arn = aws_lb_listener.test.arn
     priority = 100
 
