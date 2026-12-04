@@ -130,6 +130,12 @@ resource "aws_ecs_service" "app" {
         enable = true
         rollback = true
     }
+
+    depends_on = [
+    aws_lb_listener_rule.production,
+    aws_lb_listener_rule.test,
+    aws_iam_role_policy_attachment.ecs_deploy,
+    ]
 }
 
 ###     # Blue green deployment

@@ -27,7 +27,7 @@ variable "test_listener_port" {
 variable "desired_count" {
     description = "The desired number of containers"
     type = number
-    default = 1
+    default = 2
 }
 
 variable "deployment_strategy" {
@@ -45,12 +45,14 @@ variable "deployment_strategy" {
     }
 }
 
+# BLUE_GREEN deployment strategy
 variable "bake_time_in_minutes" {
-    description = "How long blue containers remain undeleted"
+    description = "How long blue containers remain before deletion"
     type = number
     default = 5
 }
 
+# CANARY deployment strategy
 variable "canary_percent" {
     description = "The percentage of green containers"
     type = number
@@ -58,7 +60,20 @@ variable "canary_percent" {
 }
 
 variable "canary_bake_time_in_minutes" {
+    description = "How long blue containers remain before deletion"
+    type = number
+    default = 1
+}
+
+# LINEAR deployment strategy
+variable "step_percent" {
+    description = "The percentage of green containers"
+    type = number
+    default = 25
+}
+
+variable "step_bake_time_in_minutes" {
     description = "How long blue containers remain undeleted"
     type = number
-    default = 5
+    default = 1
 }

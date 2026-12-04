@@ -20,6 +20,15 @@ resource "aws_vpc_security_group_ingress_rule" "alb_http" {
     ip_protocol = "tcp"
 }
 
+# Ingress Rule for ALB SG (green)
+resource "aws_vpc_security_group_ingress_rule" "alb_test" {
+    security_group_id = aws_security_group.alb.id
+    cidr_ipv4 = "0.0.0.0/0"
+    from_port = var.test_listener_port
+    to_port = var.test_listener_port
+    ip_protocol = "tcp"
+}
+
 # Egress Rule for ALB SG
 resource "aws_vpc_security_group_egress_rule" "alb_all" {
     security_group_id = aws_security_group.alb.id
