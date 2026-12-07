@@ -1,5 +1,6 @@
 # file: iam.tf
 
+# Task Execution role
 data "aws_iam_policy_document" "task_execution_assume" {
     statement {
         actions = ["sts:AssumeRole"]
@@ -21,6 +22,7 @@ resource "aws_iam_role_policy_attachment" "task_execution" {
     policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
 }
 
+# IAM role for ECS to retrieve Secrets and SSM parameters
 data "aws_iam_policy_document" "task_execution_secrets" {
     # Allow access to AWS Secrets Manager
     statement {

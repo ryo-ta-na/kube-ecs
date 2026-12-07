@@ -47,11 +47,11 @@ resource "aws_ecs_task_definition" "api" {
             secrets = [
                 {
                     name = "DB_USERNAME"
-                    valueFrom = "${aws_secretmanager_secret.db.arn}:usernname::"
+                    valueFrom = "${aws_secretsmanager_secret.db.arn}:username::"
                 },
                 {
                     name = "DB_PASSWORD"
-                    valueFrom = "${aws_secretmanager_secret.db.arn}:password::"
+                    valueFrom = "${aws_secretsmanager_secret.db.arn}:password::"
                 },
                 {
                     name = "API_ENDPOINT"
@@ -160,12 +160,12 @@ resource "aws_ecs_service" "api" {
 
         service {
             # Make identical to portMappings.name in Task definitions
-            poort_name = "api"
+            port_name = "api"
             discovery_name = "api"
 
             client_alias {
                 dns_name = "api"
-                porot = var.container_port
+                port = var.container_port
             }
         }
 
