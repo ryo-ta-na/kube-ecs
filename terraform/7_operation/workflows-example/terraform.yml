@@ -1,0 +1,60 @@
+# file: workflows-example/terraform.yml
+# Move this file to .github/workflows/ when you want to run the workflow
+
+name: terraform
+
+on:
+  pull_request:
+    paths:
+      - 'kube-ecs/7_operation/**'
+  push:
+    branches:
+      - main
+    paths:
+      - 'kube-ecs/7_operation/**'
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AWS_REGION: ap-northeast-1
+  TF_STATE_BUCKET: REPLACE-ME-tfstate-example
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 7_operation
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502
+      # v4.0.2
+      # Releases: https://github.com/aws-actions/configure-aws-credentials/releases
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.15.2
+
+      - name: init
+        run: terraform init -backend-config="bucket=${TF_STATE_BUCKET}"
+
+      - name: fmt
+        run: terraform fmt -check -recursive
+
+      - name: validate
+        run: terraform validate
+
+      - name: plan
+        if: github.event_name == 'pull_request'
+        run: terraform plan -input=false
+
+      - name: apply
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: terraform apply -input=false -auto-approve
