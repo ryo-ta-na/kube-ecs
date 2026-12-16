@@ -1,11 +1,16 @@
 # file: outputs.tf
 
-output "vpc_id" {
-    description = "VPC ID"
-    value = aws_vpc.main.id
+output "github_actions_role_arn" {
+    description = "GitHub Actions workflow references this one"
+    value = aws_iam_role.github_actions.arn
 }
 
-output "public_subnet_ids" {
-    description = "Public subnet ids"
-    value = aws_subnet.public[*].id
+output "ecr_repository_url" {
+    description = "ECR repository"
+    value = aws_ecr_repository.app.ecr_repository_url
+}
+
+output "expected_sub_claim" {
+    description = "The subject claim that Trust policy references"
+    value = var.github_sub_claim
 }

@@ -68,7 +68,7 @@ variable "cpu_architecture" {
     default = "X86_64"
 
     validation {
-        condition = contains(["X86_64", "ARM64"], VAR.cpu_architecture)
+        condition = contains(["X86_64", "ARM64"], var.cpu_architecture)
         error_message = "cpu_architecture has to be either X86_64 or ARM64"
     }
 }
