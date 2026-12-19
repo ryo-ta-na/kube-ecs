@@ -36,6 +36,7 @@ resource "aws_db_instance" "main" {
     identifier = "${var.project}-db"
 
     engine         = "postgres"
+    engine_version = "18.7"
     instance_class = "db.t4g.micro"
 
     allocated_storage = 20
@@ -58,7 +59,7 @@ resource "aws_db_instance" "main" {
 
     backup_retention_period = 7
 
-    deletion_protection = true
+    deletion_protection = false
     skip_final_snapshot = false
     final_snapshot_identifier = "${var.project}-final-snapshot"
 
