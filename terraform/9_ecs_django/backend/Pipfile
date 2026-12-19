@@ -1,0 +1,25 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+django = "*"
+gunicorn = "*"              # WSGI server for the container
+psycopg = {extras = ["binary"], version = "*"}   # PostgreSQL driver (psycopg 3)
+dj-database-url = "*"       # or django-environ; parses DATABASE_URL
+whitenoise = "*"            # serves static files from the container
+
+[dev-packages]
+pytest = "*"
+pytest-django = "*"
+pytest-cov = "*"
+factory-boy = "*"           # test data factories
+ruff = "*"                  # linting and formatting (replaces flake8, black, isort)
+django-debug-toolbar = "*"  # query and template inspection
+django-extensions = "*"     # shell_plus, etc.
+pre-commit = "*"
+
+[requires]
+python_version = "3.13"
+python_full_version = "3.13.5"
