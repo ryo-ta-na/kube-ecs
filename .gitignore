@@ -1,9 +1,10 @@
 # Operating System Files and Environment Files
+.env
 .DS_Store
 
 # Internal Files
 
-# Terraform
+# Terraform general
 *.tfstate
 *.tfstate.*
 crash.log
@@ -18,7 +19,11 @@ override.tf.json
 .terraformrc
 terraform.rc
 
+
 # Sensitive files
 *.pem
 *.key
 *.secret
+
+# DB
+db.sqlite3
