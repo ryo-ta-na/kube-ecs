@@ -1,0 +1,8 @@
+{% load static %}
+<footer class="site-footer">
+  <img class="site-footer__img" src="{% static 'backend_app/img/cloud_footer.jpg' %}" alt="" loading="lazy">
+  <div class="container site-footer__inner">
+    <p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)</p>
+    <p>&copy; {% now "Y" %} Compare Temperature</p>
+  </div>
+</footer>

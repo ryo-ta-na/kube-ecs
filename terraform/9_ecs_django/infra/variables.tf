@@ -1,10 +1,21 @@
 # file: variables.tf
 
+
+# Project name
+variable "project" {
+    description = "Prefix for resource names"
+    type = string
+    default = "graphapp2-ecs-tf"
+}
+
+
+# Region
 variable "region" {
     description = "The region in which you create AWS resources"
     type = string
     default = "ap-northeast-1"
 }
+
 
 # AZs
 variable "azs" {
@@ -18,12 +29,14 @@ variable "azs" {
     }
 }
 
+
 # CIDR block for VPC
 variable "cidr_block" {
     description = "VPC CIDR block"
     type        = string
     default     = "192.168.0.0/16"
 }
+
 
 # subnets
 variable "public_subnets" {
@@ -59,14 +72,23 @@ variable "database_subnets" {
     }
 }
 
-variable "project" {
-    description = "Prefix for resource names"
+
+# DB engine
+# Specify in terraform.tfvars
+variable "db_engine" {
+    description = "DB engine for RDS"
     type = string
-    default = "ecs-graphapp2"
 }
 
+variable "db_engine_version" {
+    description = "DB engine version"
+    type = string
+}
+
+
+# ECS container port
 variable "container_port" {
     description = "Listening port number on containers"
     type = number
-    default = 8080
+    default = 8000
 }

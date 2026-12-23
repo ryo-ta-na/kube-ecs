@@ -1,0 +1,209 @@
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #5f6c7b;
+  --primary: #2563eb;
+  --border: #dde3ec;
+  --radius: 12px;
+  --content-width: 1100px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* すべての画像を、親の幅を超えないようにする */
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--primary); }
+
+.container {
+  width: min(100% - 2rem, var(--content-width));
+  margin-inline: auto;
+}
+
+main { flex: 1; padding-block: 2rem; }
+
+/* ---------- Header ---------- */
+.site-header__banner {
+  position: relative;
+  height: clamp(140px, 22vw, 260px);   /* 画面幅に応じて 140〜260px */
+  overflow: hidden;
+  background: #1e3a5f;
+}
+.site-header__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                    /* 縦横比を保ったまま、枠を埋めて切り抜く */
+}
+.site-header__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: max(1rem, calc((100% - var(--content-width)) / 2));
+  color: #fff;
+  background: linear-gradient(90deg, rgba(15, 23, 42, .65), rgba(15, 23, 42, .1));
+}
+.site-header__title {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+.site-header__tagline { margin: .25rem 0 0; opacity: .9; }
+
+/* ---------- Form ---------- */
+main form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+}
+main form p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin: .5rem 0;
+}
+main form label { font-weight: 600; min-width: 5rem; }
+select, button {
+  font: inherit;
+  padding: .45rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+button[type="submit"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  cursor: pointer;
+}
+button[type="submit"]:hover { filter: brightness(1.1); }
+
+/* ---------- Chart & tables ---------- */
+h2 { font-size: 1.4rem; margin: 0 0 1rem; }
+h3 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: .9rem;
+  justify-content: center;
+}
+th, td {
+  padding: .5rem .75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+thead th { background: #eef2f8; }
+th:first-child, td:first-child { text-align: left; }
+
+details {
+  margin-top: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .75rem 1rem;
+}
+
+details .table-scroll {
+  margin-top: .75rem;
+  border: none;            /* detailsの枠と二重にならないように */
+}
+summary { cursor: pointer; font-weight: 600; }
+
+.table-section {
+  width: 95%;
+  margin-inline: auto;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;   /* Smooth scrolling on iOS */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sticky-first-col th:first-child {
+  position: sticky;
+  left: 0;
+  background: #eef2f8;   /* 後ろの列が透けないように背景を指定 */
+}
+
+/* 縦に長い表: 画面の高さの60%を上限に、縦横スクロール */
+.table-scroll--tall {
+  max-height: 60vh;
+  overflow: auto;
+}
+
+/* スクロールしても見出し行を上に固定する(見出しが2段なので、2段目の位置を指定) */
+.table-scroll--tall thead tr:nth-child(1) th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.table-scroll--tall thead tr:nth-child(2) th {
+  position: sticky;
+  top: 2.5rem;      /* 1段目の高さ。ずれる場合は値を調整 */
+  z-index: 2;
+}
+
+/* Enable scroll for chart */
+.chart-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .5rem;
+  margin-block: 1rem 2rem;
+}
+
+#container {
+  min-width: 700px;
+}
+
+details thead th {
+  text-align: center;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 2rem;
+  background: #0f172a;
+  color: #cbd5e1;
+  font-size: .9rem;
+}
+.site-footer a { color: #93c5fd; }
+.site-footer__img {
+  width: 100%;
+  height: clamp(60px, 10vw, 120px);
+  object-fit: cover;
+  opacity: .6;
+}
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  padding-block: 1.25rem;
+}
+.site-footer__inner p { margin: 0; }

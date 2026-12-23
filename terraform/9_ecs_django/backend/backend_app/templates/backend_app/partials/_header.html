@@ -1,0 +1,10 @@
+{% load static %}
+<header class="site-header">
+  <div class="site-header__banner">
+    <img class="site-header__img" src="{% static 'backend_app/img/cloud_header.jpg' %}" alt="">
+    <div class="site-header__overlay">
+      <a class="site-header__title" href="{% url 'compare_view' %}">Compare Temperature</a>
+      <p class="site-header__tagline">Compare daily and monthly temperatures between two years</p>
+    </div>
+  </div>
+</header>

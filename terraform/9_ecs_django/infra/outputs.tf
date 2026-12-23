@@ -63,3 +63,13 @@ output "rds_address" {
     description = "RDS database hostname"
     value       = aws_db_instance.main.address
 }
+
+
+# Used to start a One-off ECS Task
+output "task_subnet_ids" {
+    value = join(",", values(aws_subnet.private_ecs_task)[*].id)
+}
+
+output "task_sg_id" {
+    value = aws_security_group.task.id
+}

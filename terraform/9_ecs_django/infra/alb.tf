@@ -2,7 +2,7 @@
 
 # ALB SG
 resource "aws_security_group" "alb" {
-    name = "${var.project}-alb"
+    name = "${var.project}-alb-sg"
     description = "Allow HTTP from the Internet"
     vpc_id = aws_vpc.main.id
 
@@ -37,7 +37,7 @@ resource "aws_lb" "main" {
 
 # Target Group
 resource "aws_lb_target_group" "app" {
-    name = "${var.project}-tg"
+    name = "${var.project}-alb-tg"
     target_type = "ip"
     port = var.container_port
     protocol = "HTTP"
@@ -47,7 +47,7 @@ resource "aws_lb_target_group" "app" {
     deregistration_delay = 30
 
     health_check {
-        path = "/"
+        path = "/health/"
         interval = 15
         timeout = 5
         healthy_threshold = 2

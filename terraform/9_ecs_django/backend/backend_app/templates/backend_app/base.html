@@ -1,0 +1,38 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Temperature Comparison</title>
+    <meta name="description" content="A brief description" />
+    <meta
+      name="author"
+      content="You can compare the temperature in a city using the temperature data of two years"
+    />
+
+    <!-- Load favicon -->
+    <link
+      rel="icon"
+      type="image/jpeg"
+      href="{% static 'backend_app/img/favicon.jpg' %}"
+    />
+
+    <!-- Include your CSS files here -->
+    <link rel="stylesheet" href="{% static 'backend_app/css/style.css' %}">
+
+  </head>
+
+  <body>
+    <!--Header content-->
+    {% include 'backend_app/partials/_header.html' %}
+
+    <main class="container">{% block content %} {% endblock %}</main>
+
+    <!--Footer content-->
+    {% include 'backend_app/partials/_footer.html' %}
+    <!-- Replace this comment with your code  -->
+  </body>
+</html>

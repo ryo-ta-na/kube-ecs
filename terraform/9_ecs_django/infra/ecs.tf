@@ -7,13 +7,13 @@ resource "aws_ecs_cluster" "main" {
 
 # Log Storage Period
 resource "aws_cloudwatch_log_group" "app" {
-    name = "/ecs/${var.project}"
+    name = "${var.project}-log-group"
     retention_in_days = 7
 }
 
 # Task Definition
 resource "aws_ecs_task_definition" "app" {
-    family = "${var.project}-app"
+    family = "${var.project}-task-def"
     network_mode = "awsvpc"
     requires_compatibilities = ["FARGATE"]
     cpu = "256"
@@ -25,6 +25,21 @@ resource "aws_ecs_task_definition" "app" {
             name = "app"
             image = "${aws_ecr_repository.app.repository_url}:v1"
             essential = true
+
+            environment = [
+                { name = "DB_SSLMODE", value = "require" }
+            ]
+
+            secrets = [
+                { name = "DJANGO_SECRET_KEY", valueFrom = "${aws_secretsmanager_secret.django_secret_key.arn}:secret_key::" },
+                { name = "DB_USER", valueFrom = "${aws_secretsmanager_secret.db.arn}:username::" },
+                { name = "DB_PASSWORD", valueFrom = "${aws_secretsmanager_secret.db.arn}:password::" },
+                { name = "DB_NAME", valueFrom = aws_ssm_parameter.db_name.arn },
+                { name = "DB_HOST", valueFrom = aws_ssm_parameter.db_host.arn },
+                { name = "DB_PORT", valueFrom = aws_ssm_parameter.db_port.arn },
+                { name = "DJANGO_DEBUG", valueFrom = aws_ssm_parameter.django_debug.arn },
+                { name = "DJANGO_ALLOWED_HOSTS", valueFrom = aws_ssm_parameter.alb_dns_name.arn },
+            ]
 
             portMappings = [
                 {
@@ -47,7 +62,7 @@ resource "aws_ecs_task_definition" "app" {
 
 # Task SG
 resource "aws_security_group" "task" {
-    name = "${var.project}-task"
+    name = "${var.project}-task-sg"
     description = "Allow traffic from ALB only"
     vpc_id = aws_vpc.main.id
 
@@ -74,7 +89,7 @@ resource "aws_vpc_security_group_egress_rule" "task_all" {
 
 # Service in ECS Cluster
 resource "aws_ecs_service" "app" {
-    name = "${var.project}-app"
+    name = "${var.project}-ecs-service"
     cluster = aws_ecs_cluster.main.id
     task_definition = aws_ecs_task_definition.app.arn
     desired_count = 2
@@ -104,7 +119,12 @@ resource "aws_ecs_service" "app" {
         rollback = true
     }
 
-    depends_on = [aws_lb_listener.http]
+    depends_on = [
+        aws_lb_listener.http,
+        aws_iam_role_policy.task_execution_secrets,
+        aws_secretsmanager_secret_version.django,
+        aws_secretsmanager_secret_version.db
+    ]
 }
 
 # ECS Service Auto Scaling Target
@@ -120,7 +140,7 @@ resource "aws_appautoscaling_target" "ecs" {
 
 # ECS Service CPU Auto Scaling Policy
 resource "aws_appautoscaling_policy" "ecs_cpu" {
-    name = "${var.project}-cpu-scaling"
+    name = "${var.project}-ecs-cpu-scaling"
 
     policy_type = "TargetTrackingScaling"
 

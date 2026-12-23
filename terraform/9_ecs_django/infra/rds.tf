@@ -2,22 +2,22 @@
 
 # RDS DB Subnet Group
 resource "aws_db_subnet_group" "main" {
-    name       = "${var.project}-db-subnet-group"
+    name       = "${var.project}-db-subnet"
     subnet_ids = values(aws_subnet.private_db)[*].id
 
     tags = {
-        Name = "${var.project}-db-subnet-group"
+        Name = "${var.project}-db-subnet"
     }
 }
 
 # RDS Security Group
 resource "aws_security_group" "rds" {
-    name        = "${var.project}-rds"
+    name        = "${var.project}-db-sg"
     description = "Allow PostgreSQL traffic from ECS tasks"
     vpc_id      = aws_vpc.main.id
 
     tags = {
-        Name = "${var.project}-rds"
+        Name = "${var.project}-db-sg"
     }
 }
 
@@ -26,29 +26,31 @@ resource "aws_vpc_security_group_ingress_rule" "rds_from_ecs" {
     security_group_id            = aws_security_group.rds.id
     referenced_security_group_id = aws_security_group.task.id
 
-    from_port   = 5432
-    to_port     = 5432
+    from_port   = var.db_port
+    to_port     = var.db_port
     ip_protocol = "tcp"
 }
 
-# RDS PostgreSQL Instance
+# RDS Instance
 resource "aws_db_instance" "main" {
     identifier = "${var.project}-db"
 
-    engine         = "postgres"
-    engine_version = "18.7"
+    engine         = var.db_engine
+    engine_version = var.db_engine_version
     instance_class = "db.t4g.micro"
 
     allocated_storage = 20
     storage_type      = "gp3"
     storage_encrypted = true
 
-    db_name  = "appdb"
-    username = "appuser"
+    db_name  = var.db_name
+    username = var.db_user
 
-    manage_master_user_password = true
+    # manage_master_user_password = true
+    password_wo = var.db_password
+    password_wo_version = 1
 
-    port = 5432
+    port = var.db_port
 
     db_subnet_group_name   = aws_db_subnet_group.main.name
     vpc_security_group_ids = [aws_security_group.rds.id]
@@ -60,7 +62,7 @@ resource "aws_db_instance" "main" {
     backup_retention_period = 7
 
     deletion_protection = false
-    skip_final_snapshot = false
+    skip_final_snapshot = true
     final_snapshot_identifier = "${var.project}-final-snapshot"
 
     tags = {

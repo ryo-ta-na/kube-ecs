@@ -5,10 +5,11 @@ name = "pypi"
 
 [packages]
 django = "*"
-gunicorn = "*"              # WSGI server for the container
-psycopg = {extras = ["binary"], version = "*"}   # PostgreSQL driver (psycopg 3)
 dj-database-url = "*"       # or django-environ; parses DATABASE_URL
-whitenoise = "*"            # serves static files from the container
+requests = "*"
+psycopg = {extras = ["binary"], version = "*"}
+gunicorn = "*"
+whitenoise = "*"
 
 [dev-packages]
 pytest = "*"
@@ -22,4 +23,3 @@ pre-commit = "*"
 
 [requires]
 python_version = "3.13"
-python_full_version = "3.13.5"
